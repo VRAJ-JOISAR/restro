@@ -1,0 +1,67 @@
+﻿apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: restaurant-mongodb
+  namespace: restaurant
+spec:
+  serviceName: restaurant-mongodb
+  replicas: 1
+  selector:
+    matchLabels:
+      app: restaurant-mongodb
+  template:
+    metadata:
+      labels:
+        app: restaurant-mongodb
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:6.0
+        ports:
+        - containerPort: 27017
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          value: "admin"
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          value: "Admin@123"
+        - name: MONGO_INITDB_DATABASE
+          value: "restaurant_db"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1"
+        volumeMounts:
+        - name: mongodb-data
+          mountPath: /data/db
+        readinessProbe:
+          exec:
+            command:
+            - mongosh
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 10
+          periodSeconds: 5
+  volumeClaimTemplates:
+  - metadata:
+      name: mongodb-data
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restaurant-mongodb
+  namespace: restaurant
+spec:
+  selector:
+    app: restaurant-mongodb
+  ports:
+  - port: 27017
+    targetPort: 27017
+  type: ClusterIP

@@ -1,0 +1,43 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restaurant-frontend
+  namespace: restaurant
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: restaurant-frontend
+  template:
+    metadata:
+      labels:
+        app: restaurant-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: restaurant-frontend:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: REACT_APP_API_URL
+          value: "http://restaurant-backend:5000"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restaurant-frontend
+  namespace: restaurant
+spec:
+  selector:
+    app: restaurant-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+  type: LoadBalancer

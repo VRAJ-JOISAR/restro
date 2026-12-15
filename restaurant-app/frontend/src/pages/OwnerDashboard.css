@@ -1,0 +1,93 @@
+.owner-dashboard {
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(135deg, #fff8f0 0%, #ffe6cc 50%, #fff8f0 100%);
+  padding: 0;
+}
+
+.dashboard-header {
+  background: linear-gradient(135deg, #8b4513 0%, #d2691e 100%);
+  color: white;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header-content h1 {
+  font-size: 2.5em;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-content p {
+  font-size: 1.2em;
+  margin: 0;
+  opacity: 0.95;
+}
+
+.dashboard-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 20px 40px;
+  background: white;
+  border-bottom: 3px solid #e8d5c4;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 15px 30px;
+  background: white;
+  border: 2px solid #e8d5c4;
+  border-radius: 12px;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #8b4513;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  border-color: #d2691e;
+  background: #fff8f0;
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #d2691e 0%, #cd853f 100%);
+  color: white;
+  border-color: #d2691e;
+  box-shadow: 0 4px 12px rgba(210, 105, 30, 0.3);
+}
+
+.dashboard-content {
+  padding: 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 30px 20px;
+  }
+
+  .header-content h1 {
+    font-size: 2em;
+  }
+
+  .dashboard-tabs {
+    padding: 15px 20px;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    padding: 12px 20px;
+    font-size: 0.95em;
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+}
+

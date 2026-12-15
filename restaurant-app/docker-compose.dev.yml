@@ -1,0 +1,36 @@
+﻿services:
+  mongodb:
+    image: mongo:6.0
+    container_name: restaurant-mongodb
+    ports: ["27017:27017"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: Admin@123
+      MONGO_INITDB_DATABASE: restaurant_db
+
+  backend:
+    image: node:20-alpine
+    container_name: restaurant-backend
+    ports: ["5000:5000"]
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: sh -c "cd /app && npm install && npm start"
+    depends_on:
+      - mongodb
+    environment:
+      MONGO_URI: mongodb://admin:Admin@123@mongodb:27017/restaurant_db
+      PORT: 5000
+
+  frontend:
+    image: node:20-alpine
+    container_name: restaurant-frontend
+    ports: ["3000:3000"]
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -c "cd /app && npm install && npm start"
+    depends_on:
+      - backend
+    environment:
+      REACT_APP_API_URL: http://localhost:5000

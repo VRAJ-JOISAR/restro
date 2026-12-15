@@ -1,0 +1,191 @@
+.order-history {
+  width: 100%;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.history-header h2 {
+  color: #8b4513;
+  font-size: 2em;
+  margin: 0;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-buttons button {
+  padding: 10px 20px;
+  background: white;
+  border: 2px solid #e8d5c4;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #8b4513;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-buttons button:hover {
+  border-color: #d2691e;
+  background: #fff8f0;
+}
+
+.filter-buttons button.active {
+  background: linear-gradient(135deg, #d2691e 0%, #cd853f 100%);
+  color: white;
+  border-color: #d2691e;
+}
+
+.history-table-container {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.history-table thead {
+  background: linear-gradient(135deg, #8b4513 0%, #d2691e 100%);
+  color: white;
+}
+
+.history-table th {
+  padding: 18px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.history-table tbody tr {
+  border-bottom: 1px solid #e8d5c4;
+  transition: background 0.2s;
+}
+
+.history-table tbody tr:hover {
+  background: #fff8f0;
+}
+
+.history-table td {
+  padding: 18px;
+  color: #333;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-ordered {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.status-preparing {
+  background: #e3f2fd;
+  color: #2196f3;
+}
+
+.status-served {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.status-billed {
+  background: #f3e5f5;
+  color: #9c27b0;
+}
+
+.invoice-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #d2691e 0%, #cd853f 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.invoice-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(210, 105, 30, 0.3);
+}
+
+.no-invoice {
+  color: #999;
+  font-style: italic;
+}
+
+.empty-state,
+.loading-state,
+.error-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  color: #8b7355;
+  font-size: 1.2em;
+}
+
+.error-state {
+  color: #ff6b6b;
+}
+
+.error-state p {
+  margin-bottom: 20px;
+}
+
+.retry-btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #d2691e 0%, #cd853f 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 15px;
+}
+
+.retry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(210, 105, 30, 0.3);
+}
+
+@media (max-width: 1024px) {
+  .history-table-container {
+    overflow-x: auto;
+  }
+
+  .history-table {
+    min-width: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  .history-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
